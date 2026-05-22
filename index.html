@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portugol Quest - Lógica de Programação</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="container">
+    <!-- Header/HUD -->
+    <header>
+      <div class="logo">
+        <span>⚡</span> Portugol Quest
+      </div>
+      <div class="game-hud" id="game-hud" style="display: none;">
+        <!-- Username -->
+        <div class="hud-item" id="hud-user">
+          👩‍💻 <span id="player-display-name">Estudante</span>
+        </div>
+        <!-- Vidas/Corações -->
+        <div class="hud-item hearts" title="Chances Restantes">
+          ❤️ <span id="player-lives">5</span>
+        </div>
+        <!-- Estrelas/Score -->
+        <div class="hud-item score" title="Pontuação">
+          ⭐ <span id="player-score">0</span>
+        </div>
+        <!-- Progresso Geral -->
+        <div class="hud-item">
+          <div class="hud-progress">
+            <span>Progresso</span>
+            <div class="hud-progress-bar">
+              <div class="hud-progress-fill" id="hud-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Top controls -->
+      <div class="top-controls">
+        <button class="btn-icon" id="btn-toggle-sound" title="Alternar som">🔊</button>
+        <button class="btn-icon" id="btn-reset-game" style="display: none;" title="Reiniciar Jogo">🔄</button>
+      </div>
+    </header>
+
+    <!-- Main Screens -->
+    <main>
+      
+      <!-- SCREEN 1: Welcome / Name Registration -->
+      <section class="screen active glass-card" id="screen-welcome">
+        <div class="welcome-logo">Portugol Quest</div>
+        <p class="subtitle">Desafie sua mente, domine a lógica de programação e conquiste suas asas digitais!</p>
+        
+        <div class="form-group">
+          <label for="player-name">Qual é o seu nome, futura programadora?</label>
+          <input type="text" id="player-name" class="input-text" placeholder="Digite seu nome..." autocomplete="off">
+        </div>
+        
+        <button class="btn btn-primary" id="btn-start-game">
+          Iniciar Jornada 🚀
+        </button>
+      </section>
+
+      <!-- SCREEN 2: Mission Map (Module Selection) -->
+      <section class="screen" id="screen-map">
+        <div>
+          <h2 class="map-title" id="map-welcome-title">Bem-vinda, Programadora!</h2>
+          <p class="subtitle" style="text-align: center;">Escolha um módulo para iniciar o treinamento ou testar seus conhecimentos.</p>
+        </div>
+
+        <div class="modules-grid" id="modules-container">
+          <!-- Modules will be dynamically injected here by script.js -->
+        </div>
+      </section>
+
+      <!-- SCREEN 3: Theory Learning Phase -->
+      <section class="screen glass-card" id="screen-theory">
+        <div class="phase-layout">
+          <!-- Text Explanation -->
+          <div class="theory-card">
+            <div>
+              <span class="theory-badge" id="theory-badge">Conceito</span>
+              <h2 id="theory-title" style="margin-bottom: 15px;">Título do Slide</h2>
+              <div class="theory-text" id="theory-content">
+                Carregando explicação...
+              </div>
+            </div>
+            
+            <div class="theory-navigation">
+              <button class="btn btn-secondary" id="btn-theory-prev">Voltar</button>
+              <div class="dots-indicator" id="theory-dots">
+                <!-- Dots injected dynamically -->
+              </div>
+              <button class="btn btn-primary" id="btn-theory-next">Próximo</button>
+            </div>
+          </div>
+
+          <!-- Code Visualizer -->
+          <div style="display: flex; flex-direction: column; justify-content: center;">
+            <div class="code-container">
+              <code class="code-block" id="theory-code-block">
+                // Exemplo de código Portugol
+              </code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: Challenge Phase -->
+      <section class="screen glass-card" id="screen-challenge">
+        <div class="challenge-card">
+          <!-- Challenge Header -->
+          <div class="challenge-header">
+            <span class="challenge-title" id="challenge-module-title">Módulo 1 - Desafio 1/3</span>
+            <div class="hud-item" id="challenge-type-badge">Múltipla Escolha</div>
+          </div>
+
+          <!-- Challenge Question -->
+          <div class="challenge-question" id="challenge-question-text">
+            O que é um algoritmo na programação?
+          </div>
+
+          <!-- Interactive Workspace -->
+          <div class="challenge-area" id="challenge-workspace">
+            <!-- Dynamic elements will be injected here:
+                 1. Multiple choice options stack
+                 2. Drag-and-drop code blocks
+                 3. Fill-in-the-blanks slot fields -->
+          </div>
+
+          <!-- Footer controls inside Card -->
+          <div class="challenge-footer">
+            <div class="tip-box" id="challenge-tip-trigger">
+              💡 <span>Ver Dica</span>
+            </div>
+            <button class="btn btn-primary" id="btn-check-answer">Verificar Resposta</button>
+          </div>
+          
+          <!-- Hint display area -->
+          <div class="hint-text-display" id="challenge-hint-box">
+            Aqui estará a dica correspondente à questão.
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: Victory / Certification -->
+      <section class="screen glass-card" id="screen-victory">
+        <div class="victory-card">
+          <div class="trophy-container">🏆</div>
+          <h2 class="congrats-title">Missão Cumprida!</h2>
+          <p class="subtitle">Você completou com sucesso todos os desafios de lógica de programação em Portugol!</p>
+
+          <div class="victory-stats">
+            <div class="victory-stat-item">
+              <span>Pontos Totais</span>
+              <strong id="victory-score">150</strong>
+            </div>
+            <div class="victory-stat-item">
+              <span>Módulos Concluídos</span>
+              <strong>3 / 3</strong>
+            </div>
+            <div class="victory-stat-item">
+              <span>Chances Utilizadas</span>
+              <strong id="victory-hearts-used">0</strong>
+            </div>
+          </div>
+
+          <!-- Certificate Frame (Printable) -->
+          <div class="certificate-box" id="certificate-frame">
+            <div class="cert-seal">🎓</div>
+            <div class="cert-title">Certificado de Lógica de Programação</div>
+            <div class="cert-text">
+              Certificamos que a estudante de Lógica de Programação<br>
+              <strong id="cert-player-name">Nome da Aluna</strong><br>
+              concluiu com êxito as fases interativas de algoritmos, variáveis, tipos de dados e operadores em Portugol no simulador <strong>Portugol Quest</strong>.
+            </div>
+            <div class="cert-signatures">
+              <div>
+                _______________________________<br>
+                Coordenação de Lógica
+              </div>
+              <div>
+                _______________________________<br>
+                ASAS - Programadora Web (IFCE)
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <button class="btn btn-secondary" id="btn-print-certificate">🖨️ Imprimir Certificado</button>
+            <button class="btn btn-primary" id="btn-victory-restart">Jogar Novamente 🔄</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Feedback Sheet -->
+    <div class="feedback-overlay" id="feedback-overlay">
+      <div class="feedback-content">
+        <div class="feedback-left">
+          <div class="feedback-icon" id="feedback-icon">✔️</div>
+          <div class="feedback-text">
+            <h4 id="feedback-title">Resposta Correta!</h4>
+            <p id="feedback-desc">Parabéns! Continue assim.</p>
+          </div>
+        </div>
+        <button class="btn btn-success" id="btn-feedback-next">Continuar ➡️</button>
+      </div>
+    </div>
+
+    <!-- Modal Game Over -->
+    <div class="game-over-modal" id="modal-gameover">
+      <div class="glass-card game-over-card">
+        <div class="game-over-icon">💀</div>
+        <h2 style="font-size: 2rem; margin-bottom: 10px;">Fim de Jogo!</h2>
+        <p class="subtitle" style="margin-bottom: 25px;">Suas vidas acabaram, mas toda grande programadora aprende errando e tentando novamente!</p>
+        <button class="btn btn-primary" id="btn-gameover-restart">Tentar Novamente 🔄</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      Desenvolvido com carinho para as alunas do curso de <strong>Programadora Web - IFCE</strong>. <br>
+      © 2026 Portugol Quest - Asas da Programação.
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="questions.js"></script>
+  <script src="audio.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
